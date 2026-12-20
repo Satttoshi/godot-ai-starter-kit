@@ -1,0 +1,6 @@
+# Shared art style for every prop. Lines starting with # are ignored.
+# The subject is inserted where {subject} appears. Edit this file to change the look of ALL future props.
+A single {subject}, shown alone as a 3D game prop.
+Stylized low-poly-ish look with chunky simplified shapes, lightly used with only subtle wear, hand-painted matte textures, muted warm colours.
+Three-quarter view from slightly above, the whole object fully visible and centred in frame with empty space around it, nothing cropped.
+Plain seamless light grey studio background, soft even diffuse lighting, no harsh shadows, no props, no floor clutter, no text, no people.

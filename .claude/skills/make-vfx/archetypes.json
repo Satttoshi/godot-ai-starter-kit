@@ -1,0 +1,112 @@
+{
+  "_about": "Starting values per layer archetype. A recipe layer names an archetype and overrides only what differs. Ranges are [min, max]. Sizes in metres, speeds in m/s, times in seconds, angles in degrees.",
+
+  "_base": {
+    "sprite": "soft_circle",
+    "blend": "mix",
+    "align": "camera",
+    "count": 8,
+    "life_s": [0.4, 0.6],
+    "burstiness": 1.0,
+    "delay_s": 0.0,
+    "offset_m": [0, 0, 0],
+    "emit": {"shape": "point"},
+    "direction": "out",
+    "spread_deg": null,
+    "speed_mps": 0.0,
+    "radial_speed_mps": 0.0,
+    "gravity": 0.0,
+    "drag": 0.0,
+    "size_m": [0.1, 0.2],
+    "size_over_life": "constant",
+    "colour": "white",
+    "colour_pick": null,
+    "opacity": 1.0,
+    "fade": "out",
+    "spin_dps": 0.0,
+    "random_angle": false,
+    "turbulence": 0.0,
+    "local": false
+  },
+
+  "burst": {
+    "_what": "Small bright bits thrown outwards at once, slowed by drag, pulled down.",
+    "sprite": "circle", "blend": "add", "count": 16, "life_s": [0.35, 0.6],
+    "speed_mps": [2.0, 4.0], "drag": [2.0, 4.0], "gravity": 6.0,
+    "size_m": [0.05, 0.1], "size_over_life": "shrink", "fade": "late_out"
+  },
+  "puff": {
+    "_what": "Soft cloud that spreads, slows, grows and fades. Dust, smoke, steam.",
+    "sprite": "smoke", "blend": "mix", "count": 8, "life_s": [0.35, 0.6],
+    "speed_mps": [0.6, 1.4], "drag": [2.0, 3.0], "gravity": -0.4,
+    "size_m": [0.18, 0.32], "size_over_life": "grow", "fade": "out",
+    "random_angle": true, "spin_dps": [-40, 40], "opacity": 0.7
+  },
+  "sparkle": {
+    "_what": "Twinkling stars that appear around a spot and wink out.",
+    "sprite": "star", "blend": "add", "count": 10, "life_s": [0.4, 0.8], "burstiness": 0.7,
+    "emit": {"shape": "sphere", "radius_m": 0.3}, "speed_mps": [0.1, 0.5],
+    "size_m": [0.08, 0.18], "size_over_life": "twinkle", "fade": "in_out", "random_angle": true
+  },
+  "ring": {
+    "_what": "One ring that expands and fades. size_m is its final diameter. align 'flat' lies on the ground, 'camera' faces the viewer.",
+    "sprite": "ring", "blend": "add", "align": "flat", "count": 1, "life_s": 0.4,
+    "size_m": 1.2, "size_over_life": "expand", "fade": "late_out"
+  },
+  "flash": {
+    "_what": "One short soft glow at the centre. The first frame of an impact.",
+    "sprite": "soft_circle", "blend": "add", "count": 1, "life_s": 0.14,
+    "size_m": 0.8, "size_over_life": "pop", "fade": "out"
+  },
+  "streak": {
+    "_what": "Thin lines that point along their flight. Sparks, speed lines.",
+    "sprite": "streak", "blend": "add", "align": "velocity", "count": 10, "life_s": [0.2, 0.35],
+    "speed_mps": [4.0, 8.0], "drag": [3.0, 5.0], "size_m": [0.2, 0.4],
+    "size_over_life": "shrink", "fade": "late_out"
+  },
+  "confetti": {
+    "_what": "Flat coloured bits that fly up, tumble and fall.",
+    "sprite": "square", "blend": "mix", "count": 24, "life_s": [0.7, 1.1],
+    "direction": "up", "spread_deg": 50, "speed_mps": [3.0, 5.5], "drag": [1.0, 2.0], "gravity": 8.0,
+    "size_m": [0.05, 0.09], "fade": "late_out", "random_angle": true, "spin_dps": [-540, 540],
+    "colour_pick": ["gold", "sky", "pink", "mint"]
+  },
+  "fountain": {
+    "_what": "Steady jet in one direction that arcs under gravity, about 0.8 m high by default. Use rate_per_s instead of count. Height is speed squared / (2 x gravity).",
+    "sprite": "circle", "blend": "add", "rate_per_s": 30, "life_s": [0.75, 0.9], "burstiness": 0.0,
+    "direction": "up", "spread_deg": 9, "speed_mps": [3.6, 4.4], "gravity": 9.8,
+    "size_m": [0.06, 0.1], "size_over_life": "shrink", "fade": "late_out"
+  },
+  "ambient": {
+    "_what": "Slow drifting motes that fill a box. Use rate_per_s instead of count.",
+    "sprite": "soft_circle", "blend": "add", "rate_per_s": 5, "life_s": [3.0, 5.0], "burstiness": 0.0,
+    "emit": {"shape": "box", "extents_m": [2.0, 1.0, 2.0]}, "speed_mps": [0.05, 0.2],
+    "turbulence": 0.3, "size_m": [0.03, 0.06], "fade": "in_out", "local": false
+  },
+  "trail": {
+    "_what": "Left behind by a moving thing: the emitter moves, the particles stay where they were born. Dots sit (speed / rate_per_s) metres apart, so a fast emitter needs a high rate or it turns into a dotted line. Needs preview.motion_mps to be seen on the strip.",
+    "sprite": "soft_circle", "blend": "add", "rate_per_s": 60, "life_s": [0.3, 0.5], "burstiness": 0.0,
+    "speed_mps": [0.0, 0.2], "size_m": [0.14, 0.22], "size_over_life": "shrink", "fade": "out", "local": false
+  },
+  "glow": {
+    "_what": "A gentle idle shimmer around an object: slow sparkles that keep coming. Use rate_per_s.",
+    "sprite": "star", "blend": "add", "rate_per_s": 6, "life_s": [0.6, 1.1], "burstiness": 0.0,
+    "emit": {"shape": "sphere", "radius_m": 0.4}, "speed_mps": [0.05, 0.2], "gravity": -0.3,
+    "size_m": [0.06, 0.14], "size_over_life": "twinkle", "fade": "in_out", "random_angle": true, "local": true
+  },
+  "flame": {
+    "_what": "Stylised fire: soft tongues that rise, shrink and go from yellow to red. Use rate_per_s. Scale a fire with emit.radius_m, size_m and speed_mps together.",
+    "sprite": "smoke", "blend": "mix", "rate_per_s": 34, "life_s": [0.5, 0.85], "burstiness": 0.0,
+    "emit": {"shape": "sphere", "radius_m": 0.17}, "direction": "up", "spread_deg": 8,
+    "speed_mps": [0.5, 1.0], "gravity": -1.2, "size_m": [0.34, 0.54], "size_over_life": "flame",
+    "colour": ["gold", "gold", "amber", "fire", "ember"], "fade": "in_out", "random_angle": true,
+    "spin_dps": [-60, 60], "opacity": 0.95
+  },
+  "ember": {
+    "_what": "Tiny glowing bits that rise from a fire and wander. Use rate_per_s.",
+    "sprite": "circle", "blend": "mix", "rate_per_s": 7, "life_s": [0.9, 1.6], "burstiness": 0.0,
+    "emit": {"shape": "sphere", "radius_m": 0.15}, "direction": "up", "spread_deg": 25,
+    "speed_mps": [0.9, 1.9], "gravity": -0.5, "drag": [0.3, 0.8], "turbulence": 0.3,
+    "size_m": [0.03, 0.05], "size_over_life": "shrink", "colour": ["gold", "amber", "ember"], "fade": "late_out"
+  }
+}

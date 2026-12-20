@@ -1,0 +1,73 @@
+{
+ "patch": {
+  "image": [
+   "122",
+   "image"
+  ],
+  "decimate": [
+   "186",
+   "target_face_count"
+  ],
+  "texture_size": [
+   "288",
+   "value"
+  ],
+  "seeds": [
+   [
+    "12",
+    "seed"
+   ],
+   [
+    "18",
+    "seed"
+   ],
+   [
+    "3",
+    "seed"
+   ],
+   [
+    "23",
+    "seed"
+   ]
+  ]
+ },
+ "output": "9001",
+ "source_template": "C:\\Users\\yoshi\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Installs\\ComfyUI\\ComfyUI\\.venv\\Lib\\site-packages\\comfyui_workflow_templates_json\\templates\\3d_pixal3d_trellis2_image_to_model.json",
+ "source_sha1": "e2e4ec738de5d66910dcb2f92e5b04943e8d56fd",
+ "comfyui_version": "0.46.3",
+ "node_types": [
+  "ApplyTextureToMesh",
+  "BakeAmbientOcclusion",
+  "BakeNormalMapFromMesh",
+  "BakeTextureFromVoxel",
+  "CFGOverride",
+  "CLIPVisionLoader",
+  "ComfySwitchNode",
+  "DecimateMesh",
+  "EmptyTrellis2LatentStructure",
+  "GetMeshInfo",
+  "ImageCropToMask",
+  "KSampler",
+  "LoadBackgroundRemovalModel",
+  "LoadImage",
+  "MaskPreview",
+  "MeshSmoothNormals",
+  "ModelSamplingSD3",
+  "PreviewImage",
+  "PrimitiveInt",
+  "RemeshMesh",
+  "RemoveBackground",
+  "RescaleCFG",
+  "SaveGLB",
+  "Trellis2Conditioning",
+  "Trellis2ShapeStage",
+  "Trellis2TextureStage",
+  "Trellis2UpsampleStage",
+  "UNETLoader",
+  "UnwrapMesh",
+  "VAELoader",
+  "VaeDecodeShapeTrellis",
+  "VaeDecodeStructureTrellis2",
+  "VaeDecodeTextureTrellis"
+ ]
+}

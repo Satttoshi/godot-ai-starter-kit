@@ -1,0 +1,38 @@
+{
+ "patch": {
+  "prompt": [
+   "57:27",
+   "text"
+  ],
+  "width": [
+   "57:13",
+   "width"
+  ],
+  "height": [
+   "57:13",
+   "height"
+  ],
+  "seeds": [
+   [
+    "57:3",
+    "seed"
+   ]
+  ]
+ },
+ "output": "9",
+ "source_template": "C:\\Users\\yoshi\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Installs\\ComfyUI\\ComfyUI\\.venv\\Lib\\site-packages\\comfyui_workflow_templates_json\\templates\\image_z_image_turbo_int8.json",
+ "source_sha1": "637cb24a2f07a7c6b133d26a812a2fc2c9a96858",
+ "comfyui_version": "0.46.3",
+ "node_types": [
+  "CLIPLoader",
+  "CLIPTextEncode",
+  "ConditioningZeroOut",
+  "EmptySD3LatentImage",
+  "KSampler",
+  "ModelSamplingAuraFlow",
+  "SaveImage",
+  "UNETLoader",
+  "VAEDecode",
+  "VAELoader"
+ ]
+}

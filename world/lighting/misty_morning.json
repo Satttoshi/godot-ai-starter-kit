@@ -1,0 +1,9 @@
+{
+  "id": "misty_morning",
+  "description": "Pale early light, soft shadows, mist that swallows the distance and pools low.",
+  "sun": {"height_deg": 28, "compass_deg": 110, "colour": "#fff1d6", "strength": 0.8, "shadow": "soft"},
+  "sky": {"top": "#8fb0d6", "horizon": "#dfe6ea", "ground": "#9aa3ab"},
+  "shade": {"colour": "#e6edf2", "strength": 1.2, "from_sky": 0.6},
+  "haze": {"colour": "#dfe7ec", "density": 0.008, "on_sky": 0.6, "sun_glow": 0.2, "mist_below_m": 2, "mist_density": 0.04},
+  "camera": {"saturation": 0.92}
+}

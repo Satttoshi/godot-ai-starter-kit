@@ -1,0 +1,9 @@
+{
+  "id": "clear_day",
+  "description": "Bright, neutral midday. The look the game had before looks existed; the baseline to compare against.",
+  "sun": {"height_deg": 48, "compass_deg": 202, "colour": "#fdf5e2", "strength": 1.083, "shadow": "crisp"},
+  "sky": {"top": "#4073cc", "horizon": "#b3cceb", "ground": "#596b8c", "ground_horizon": "#a5a7ab"},
+  "shade": {"colour": "#fff0db", "strength": 1.1, "from_sky": 0.35},
+  "haze": {"colour": "#bdd6f2", "density": 0.004, "on_sky": 0.2},
+  "camera": {"tonemap": "filmic", "glow": 0.5, "contact_shadows": 1.0}
+}

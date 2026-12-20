@@ -1,0 +1,46 @@
+{
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_templates_dir": "C:/Users/yoshi/AppData/Local/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/Lib/site-packages/comfyui_workflow_templates_json/templates",
+  "blender": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "godot": "D:/Godot/Godot_v4.7.2-stable_win64_console.exe",
+  "templates": {
+    "t2i": "image_z_image_turbo_int8.json",
+    "img2model": "3d_pixal3d_trellis2_image_to_model.json"
+  },
+  "style_file": ".claude/skills/make-asset/style.txt",
+  "work_dir": ".dump/make-asset",
+  "props_dir": "assets/props",
+  "manifest": "assets/props/manifest.json",
+  "max_attempts": 3,
+  "defaults": {
+    "height_m": 0.5,
+    "tri_budget": 4000,
+    "master_tris": 700000,
+    "texture_size": 1024,
+    "bake_texture_size": 2048,
+    "image_size": 1024,
+    "normal_strength": 0.4,
+    "shape": "hard",
+    "collision": "trimesh"
+  },
+  "shape_profiles": {
+    "hard": {
+      "RemeshMesh": {"smooth_iters": 3, "sign_mode.qef": true},
+      "game_mesh": {
+        "DecimateMesh": {
+          "placement_mode": "qem",
+          "placement_mode.line_quadric_weight": 1.0,
+          "placement_mode.feature_edge_quadric_weight": 100.0,
+          "placement_mode.feature_edge_min_dihedral_deg": 30.0,
+          "placement_mode.clamp_v_to_edge": true
+        },
+        "MeshSmoothNormals": {"crease_angle": 40}
+      }
+    },
+    "soft": {}
+  },
+  "timeouts_s": {
+    "image": 300,
+    "model": 1800
+  }
+}

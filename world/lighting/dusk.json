@@ -1,0 +1,9 @@
+{
+  "id": "dusk",
+  "description": "Just before sunset: orange horizon under a deep blue sky, violet shade, strong glow.",
+  "sun": {"height_deg": 9, "compass_deg": 265, "colour": "#ff8f5a", "strength": 1.0, "shadow": "soft"},
+  "sky": {"top": "#2a2f6b", "horizon": "#f08a5d", "ground": "#3a3350"},
+  "shade": {"colour": "#7f86c9", "strength": 0.85, "from_sky": 0.6},
+  "haze": {"colour": "#c98a8a", "density": 0.006, "on_sky": 0.3, "sun_glow": 0.5},
+  "camera": {"exposure": 1.1, "glow": 0.9}
+}

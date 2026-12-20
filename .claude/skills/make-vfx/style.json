@@ -1,0 +1,47 @@
+{
+  "_about": "The shared look of every effect. Changing a value here changes all effects on their next rebuild (make_vfx.py --all).",
+
+  "palette": {
+    "white": "#ffffff",
+    "dust": "#d9d2c3",
+    "smoke": "#8f9299",
+    "gold": "#ffd24a",
+    "amber": "#ff9a2e",
+    "spark": "#fff1b8",
+    "sky": "#7fd0ff",
+    "mint": "#8dffb0",
+    "pink": "#ff8fc7",
+    "violet": "#b48cff",
+    "red": "#ff5a4f",
+    "fire": "#ff6a1f",
+    "ember": "#e0341a",
+    "ghost": "#bfe4ff"
+  },
+
+  "size_curves": {
+    "constant": [[0, 1], [1, 1]],
+    "grow": [[0, 0.45], [0.4, 0.85], [1, 1]],
+    "shrink": [[0, 1], [0.5, 0.75], [1, 0]],
+    "pop": [[0, 0.3], [0.2, 1], [1, 0.7]],
+    "twinkle": [[0, 0], [0.25, 1], [0.6, 0.6], [1, 0]],
+    "expand": [[0, 0.1], [0.35, 0.7], [1, 1]],
+    "flame": [[0, 0.55], [0.2, 1], [0.6, 0.6], [1, 0.1]]
+  },
+
+  "fades": {
+    "none": [[0, 1], [1, 1]],
+    "out": [[0, 1], [0.25, 0.8], [1, 0]],
+    "late_out": [[0, 1], [0.6, 1], [1, 0]],
+    "in_out": [[0, 0], [0.2, 1], [0.65, 1], [1, 0]],
+    "blink": [[0, 0], [0.15, 1], [0.4, 0.3], [0.6, 1], [1, 0]]
+  },
+
+  "rules": [
+    "Gameplay feedback (land, jump, hit, pickup) is over within 0.6 s; rewards (level up, purchase) may take up to 1.2 s.",
+    "Nothing large or opaque between the camera and what the player has to see. Effects at the player's feet stay below knee height.",
+    "Two to four layers per effect. One layer alone looks cheap; five or more turn to noise.",
+    "Additive layers (glows, sparks) vanish against a bright sky. Anything that must be seen in daylight needs one 'mix' layer or a strong colour.",
+    "Alpha starts or ends at zero, so nothing pops in or out.",
+    "Sizes are metres. The player is 1.8 m tall."
+  ]
+}

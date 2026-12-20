@@ -1,0 +1,7 @@
+# Shared art style for every surface texture. Lines starting with # are ignored.
+# The surface is inserted where {subject} appears. Edit this file to change the look of ALL future textures.
+# Never add "seamless", "tileable" or "pattern" wording (Z-Image then repeats itself) or "clay" (it makes a clay tile with a border).
+Texture of {subject}.
+Stylized hand-sculpted 3D game environment texture, the kind used in stylized fantasy video games, sculpted shapes with bevelled edges and clear depth, simplified and chunky, not realistic, matte, muted warm colours.
+Flat surface seen exactly straight on, the surface fills the whole image from edge to edge with no border, no frame, no background and no empty areas, evenly dense everywhere.
+Soft even front light, gentle shading, no hard shadows, no text.
