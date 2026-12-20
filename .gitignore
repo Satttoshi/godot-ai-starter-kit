@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local planning / scratch workspace
+.dump/
+
+# Python bytecode (skill scripts)
+__pycache__/
