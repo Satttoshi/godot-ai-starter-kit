@@ -6,9 +6,7 @@
 
 The model is Meshy's own: made at the triangle budget (target_polycount) and sized with resize_model (real height,
 origin at the bottom). This script doesn't change its mesh or textures. It
-  * measures it and checks height, origin and triangle count,
-  * corrects a small size or origin miss itself, by putting the model under a scaled and moved root node (free;
-    says so in the warnings). A model far off, or over the budget, fails with what to do in Meshy instead,
+  * measures it and checks height, origin and triangle count; a miss fails with what to do in Meshy,
   * names the mesh with Godot's collision hint (-col exact shape, -convcol one hull), so Godot builds a
     StaticBody3D with a CollisionShape3D on import,
   * checks it in Godot and writes the manifest entry (status needs_review).
@@ -27,7 +25,7 @@ from common import PipelineError, check_id, load_config, log, project_path, run_
 from godot_check import check_prop
 
 HINTS = {"trimesh": "-col", "convex": "-convcol", "none": ""}
-FIX_LIMIT = 0.25   # correct a size miss up to 25 % here; beyond that something went wrong in Meshy
+SIZE_TOLERANCE = 0.02   # Meshy's resize_model is exact; 2 % allows for rounding
 
 
 def main():
@@ -62,19 +60,13 @@ def main():
         raise PipelineError(f"The model has {m['triangles']} triangles, over the budget of {tris}.",
                             f"Bring it down in Meshy: remesh_model with target_polycount {tris} (5 credits), then "
                             "resize_model again, download and re-run this. Next time pass the budget as target_polycount.")
-    miss = abs(h - height) / height
     off_centre = max(abs(m["min"][0] + m["max"][0]), abs(m["min"][2] + m["max"][2])) / 2
-    if miss > FIX_LIMIT:
-        raise PipelineError(f"The model is {h:.3f} m tall, expected {height} m.",
-                            f"Resize it in Meshy: resize_model with resize_height {height} and origin_at bottom (1 credit), "
-                            "download that task's model and re-run this.")
-    if miss > 0.02 or abs(m["min"][1]) > 0.005 * height or off_centre > 0.02 * max(m["size"]):
-        s = height / h
-        cx, cz = (m["min"][0] + m["max"][0]) / 2, (m["min"][2] + m["max"][2]) / 2
-        glb.wrap_root(gltf, s, (-cx * s, -m["min"][1] * s, -cz * s))
-        warnings.append(f"size/origin corrected here (was {h:.3f} m tall, bottom at {m['min'][1]:.3f}); "
-                        "resize_model with origin_at bottom avoids this")
-        m = glb.measure(gltf)
+    if (abs(h - height) / height > SIZE_TOLERANCE or abs(m["min"][1]) > SIZE_TOLERANCE * height
+            or off_centre > SIZE_TOLERANCE * max(m["size"])):
+        raise PipelineError(f"The model is {h:.3f} m tall with its bottom at {m['min'][1]:.3f} m; expected {height} m "
+                            "standing on its origin.",
+                            f"Size it in Meshy: resize_model on the model task with resize_height {height} and origin_at "
+                            "bottom (1 credit), download that task's model (not the original) and re-run this.")
 
     names = []
     for n, i in enumerate(m["mesh_nodes"]):

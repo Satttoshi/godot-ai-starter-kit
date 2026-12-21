@@ -101,8 +101,7 @@ python "${CLAUDE_SKILL_DIR}/scripts/prompt.py" --kind prop --subject "a dented m
    --tris 4000 --collision trimesh --thumb <FETCHED thumb.png> --image-task <id> --model-task <id> --resize-task <id>
    --prompt "<subject>"`. It checks size, origin and triangles, labels the mesh for Godot's collision, checks the
    file in Godot and prints `RESULT {...}`, or a `FAILED:` / `TRY:` block that says what to do in Meshy (a model over
-   budget → `remesh_model`, a wrong size → `resize_model`). A small size or origin miss it corrects itself and says
-   so in `warnings`. To change collision later, run it again on the same download: no credits.
+   budget → `remesh_model`, a wrong size or origin → `resize_model`). To change collision later, run it again on the same download: no credits.
 7. **Judge** (below), then `python "${CLAUDE_SKILL_DIR}/scripts/manifest.py" set-status --id <id> --status approved` (or `rejected --note "why"`).
 
 ## A character, step by step

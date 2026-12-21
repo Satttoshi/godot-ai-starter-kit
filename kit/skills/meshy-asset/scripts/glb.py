@@ -1,6 +1,6 @@
 """Read, measure and lightly edit binary glTF (.glb) files. Standard library only.
 
-Only the JSON part is ever changed (node names, a wrapping root node, animation names); the mesh and texture
+Only the JSON part is ever changed (node names, animation names); the mesh and texture
 data are copied byte for byte, so nothing Meshy made is re-encoded.
 """
 from __future__ import annotations
@@ -98,14 +98,3 @@ def measure(gltf: dict) -> dict:
         raise PipelineError("The model has no mesh.", "Download it again, or regenerate it.")
     size = [hi[k] - lo[k] for k in range(3)]
     return {"min": lo, "max": hi, "size": size, "triangles": tris, "mesh_nodes": mesh_nodes}
-
-
-def wrap_root(gltf: dict, scale: float, offset: tuple) -> None:
-    """Put the whole scene under one new root node that scales by `scale` and then moves by `offset`."""
-    roots = scene_roots(gltf)
-    gltf["nodes"].append({"name": "root", "scale": [scale] * 3, "translation": list(offset), "children": roots})
-    idx = len(gltf["nodes"]) - 1
-    if gltf.get("scenes"):
-        gltf["scenes"][gltf.get("scene", 0)]["nodes"] = [idx]
-    else:
-        gltf["scenes"], gltf["scene"] = [{"nodes": [idx]}], 0
