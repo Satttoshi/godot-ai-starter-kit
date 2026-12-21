@@ -54,11 +54,20 @@ they describe how games are built. This file adds what is specific to maintainin
 - **Never run a headless Godot on a project with the MCP addon while an editor is open** (it breaks the editor's MCP
   connection); `tools/build.py` and the skills shield this, ad-hoc test commands don't.
 
-## Developing the kit on this computer
+## Developing the kit
 
-This checkout is registered as a local marketplace in `.claude/settings.local.json` (source `directory`), so the plugin
-is read straight from `kit/`: an edit applies in the next session or after `/reload-plugins`. Other games and computers
-get the kit from GitHub (`.claude/settings.json` of each game; auto-update on).
+Claude Code registers a marketplace once per user, by name, with one source: on every computer
+`godot-ai-starter-kit` points at GitHub, also here. So this repo's own sessions, like every game's, run the
+**pushed** kit, not the working tree.
+
+- **Try a change before pushing:** start Claude Code with `claude --plugin-dir <this repo>/kit` in a scratch Godot
+  project that doesn't have the plugin enabled (otherwise its skills load twice). Scripts can also be run directly:
+  `python kit/lib/kit.py setup --project <scratch game>`, `python kit/skills/<skill>/scripts/... ` from inside it.
+- **Release a change:** commit and push. Computers with auto-update get it in their next session;
+  `claude plugin marketplace update godot-ai-starter-kit` then `claude plugin update godot-kit@godot-ai-starter-kit
+  --scope project` gets it at once (a running session needs `/reload-plugins` or a restart).
+- Don't register this checkout as a `directory` marketplace: it would replace the GitHub source for every game on
+  the computer, and half-finished edits would reach them all.
 
 ## Versioning of this repo
 

@@ -56,14 +56,9 @@ improvement to the kit reaches your games at the next session.
 
 ## Developing the kit
 
-Clone this repository and register it as a local marketplace, so the plugin is read straight from `kit/`:
-
-```
-claude plugin marketplace add /path/to/godot-ai-starter-kit --scope local
-claude plugin install godot-kit@godot-ai-starter-kit --scope project
-```
-
-Check changes with `claude plugin validate ./kit`. See `CLAUDE.md` for how the kit is put together.
+Edit `kit/`, try it with `claude --plugin-dir /path/to/godot-ai-starter-kit/kit` in a scratch Godot project (one that
+doesn't have the plugin installed), check it with `claude plugin validate ./kit`, then push: games pick it up at their
+next session. See `CLAUDE.md` for how the kit is put together.
 
 ## Credits
 
