@@ -1,0 +1,12 @@
+{
+  "name": "godot-ai-starter-kit",
+  "owner": { "name": "Satttoshi" },
+  "description": "The Godot AI kit: build Godot games with Claude Code agents.",
+  "plugins": [
+    {
+      "name": "godot-kit",
+      "source": "./kit",
+      "description": "Working rules, project setup and content skills for Godot games built by AI agents."
+    }
+  ]
+}

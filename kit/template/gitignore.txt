@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local planning / scratch workspace
+.dump/
+
+# Python bytecode (skill scripts)
+__pycache__/
+
+# Per-machine settings of the kit
+.claude/settings.local.json
+.claude/game/*/config.local.json

@@ -1,0 +1,28 @@
+{
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_templates_dir": "",
+  "comfy_python": "",
+  "templates": {
+    "t2i": "image_z_image_turbo_int8.json"
+  },
+  "work_dir": ".dump/make-texture",
+  "textures_dir": "assets/textures",
+  "manifest": "assets/textures/manifest.json",
+  "generate_size": 1280,
+  "texture_size": 1024,
+  "seam_margin": 48,
+  "defaults": {
+    "tile_m": 3.0,
+    "denoise": 0.75,
+    "saturation_match": 1.0,
+    "flatten": 0.7,
+    "shading_keep": 0.4,
+    "normal_strength": 1.0,
+    "image_size": 1024
+  },
+  "marigold_templates": {
+    "normals": "image_marigold_v2_surface_normal_estimation.json",
+    "albedo": "image_marigold_v2_albedo_estimation.json"
+  },
+  "_about": "Needs a local ComfyUI. comfy_python / comfy_templates_dir / comfy_url go in ~/.claude/godot-kit/machine.json."
+}

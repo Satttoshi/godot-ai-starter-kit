@@ -1,0 +1,17 @@
+{
+  "enabledPlugins": {
+    "godot-kit@godot-ai-starter-kit": true
+  },
+  "extraKnownMarketplaces": {
+    "godot-ai-starter-kit": {
+      "source": {
+        "source": "github",
+        "repo": "Satttoshi/godot-ai-starter-kit"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledMcpjsonServers": [
+    "godot-mcp-toolkit"
+  ]
+}

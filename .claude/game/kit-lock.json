@@ -1,0 +1,28 @@
+{
+  "files": {
+    ".editorconfig": "b40044232cf799eff4848ae2c5b896a0142463c1",
+    ".gitattributes": "281479a33fc4641224207a6e68f6abb6fd0db0be",
+    ".githooks/commit-msg": "771aaab0f040bca64f69fd7ad20209fff937ff16",
+    ".githooks/pre-push": "2da73f8704922bf5650438f11d125da5a14cd2b8",
+    "export_presets.cfg": "3b3cec623d3a06a91a5eec711d9cbd7e50ae9486",
+    "tools/.gdignore": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "tools/build.py": "4a4a329d49cc9490ea3c05f03cb9d9d666082647",
+    "tools/release.py": "000f6b6f0aa89847f087aa86f30ddd3c704c53fc",
+    "vfx/sprites/circle.png": "1f32b02834878b2ff0fa827f768d38d24a2abeef",
+    "vfx/sprites/ring.png": "53aed8690958f82d694ac4f1dc178b4b07ece818",
+    "vfx/sprites/smoke.png": "69f647011dca445ce0b873bbe42b51d2d9df6975",
+    "vfx/sprites/soft_circle.png": "24e6ea1d8460b954038bab112fbff499be4b2867",
+    "vfx/sprites/square.png": "61a08a5d12c1a767366304022eb2f07f772f5b3e",
+    "vfx/sprites/star.png": "6e6155883837db6e0b59ceca6994d72ce332769c",
+    "vfx/sprites/streak.png": "39d6df2553ff00c46c3a2a27fe058ce248681866",
+    "vfx/vfx_effect.gd": "dcf6f6b069ff326abf5a78b0e08c72a6ed670866",
+    "vfx/vfx_showcase.gd": "cd64d0331917035c19bc6b09ad61f16b8c79e313",
+    "world/lighting/clear_day.json": "b67514682b9b6c6cc0ad1edb123e1f3bf47cabbe",
+    "world/lighting/dusk.json": "e008d28d494bb6841a20c40355728fe8fce1b6f6",
+    "world/lighting/golden_hour.json": "3d63546308327fb59ac1772759746b22be2b8003",
+    "world/lighting/misty_morning.json": "e017d468259eba7d0d2e9e213f99a37f8441a619",
+    "world/lighting/moonlit_night.json": "959be1304faad34e44b9943466830cb2bf29fa9f",
+    "world/lighting/night_sky.gdshader": "d0f938f5749e9efde79ca1d67e2964be0af35b5f"
+  },
+  "kit": "2ff35b4 2026-12-21"
+}

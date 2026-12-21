@@ -1,0 +1,16 @@
+# Shared art style for every reference picture sent to Meshy. Lines starting with # are ignored.
+# {subject} is replaced by the object in plain words ("a dented oil barrel"). Agree the look with the user for each new game and edit this
+# BEFORE the first model: it changes ALL later models. The look below is the boilerplate's placeholder
+# (chunky, hand-painted, matte, muted warm colours).
+#
+# [prop] is used for props, [character] for characters to rig. Keep both sections.
+[prop]
+{subject}: one single object, shown alone as a 3D game prop.
+Stylized look with chunky simplified shapes, lightly used with only subtle wear, hand-painted matte textures, muted warm colours.
+Three-quarter view from slightly above, the whole object fully visible and centred in frame with empty space around it, nothing cropped.
+Plain seamless light grey studio background, soft even diffuse lighting, no harsh shadows, no props, no floor clutter, no text, no people.
+[character]
+{subject}: one stylized 3D game character, standing in a T-pose: arms straight out to the sides, legs slightly apart, facing the camera.
+Chunky simplified shapes, hand-painted matte textures, muted warm colours, big simple readable features, no tiny details.
+Full body visible from head to feet, centred, front view at eye level, nothing cropped, nothing held in the hands.
+Plain seamless light grey studio background, soft even diffuse lighting, no shadows, no text, no other characters.

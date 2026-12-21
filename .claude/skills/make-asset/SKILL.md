@@ -1,6 +1,6 @@
 ---
 name: make-asset
-description: DEPRECATED, do not use. 3D models now come from the meshy-asset skill (Meshy MCP, paid subscription). Never pick this skill for a new prop, model or 3D asset; run it only if the user explicitly asks for the old local pipeline by name. Old description: Generate game-ready 3D props for this Godot game from a plain-language description, through a local ComfyUI (Z-Image Turbo text-to-image, then TRELLIS.2 image-to-3D) and headless Blender, landing a GLB in res://assets/props/ plus a manifest entry. Use whenever the user asks for a prop, a model, a 3D asset, furniture, a machine, clutter, or a batch of assets for the game, or wants to redo, retry, approve or review a generated asset or a contact sheet. Static props only (no rigging or animation).
+description: DEPRECATED, do not use. 3D models now come from the godot-kit:meshy-asset skill (Meshy MCP, paid subscription). Never pick this skill for a new prop, model or 3D asset; run it only if the user explicitly asks for the old local pipeline by name. Old description: Generate game-ready 3D props for this Godot game from a plain-language description, through a local ComfyUI (Z-Image Turbo text-to-image, then TRELLIS.2 image-to-3D) and headless Blender, landing a GLB in res://assets/props/ plus a manifest entry. Use whenever the user asks for a prop, a model, a 3D asset, furniture, a machine, clutter, or a batch of assets for the game, or wants to redo, retry, approve or review a generated asset or a contact sheet. Static props only (no rigging or animation).
 ---
 
 # make-asset: plain words → game-ready prop in Godot
@@ -9,8 +9,7 @@ description: DEPRECATED, do not use. 3D models now come from the meshy-asset ski
 > skill (Meshy through the `mcp__meshy__*` MCP tools, on a paid subscription). The local ComfyUI → TRELLIS.2 → Blender
 > pipeline below is kept only for reference and for props it already made; don't start new props
 > with it, and don't fix or extend it. Run it only if the user explicitly asks for this old pipeline.
-> `make-texture` still uses its ComfyUI client and pipeline lock (`scripts/status.py`), so leave the
-> scripts in place.
+> It is not part of the godot-kit plugin; `make-texture` (in the plugin) has its own copy of the ComfyUI client.
 
 The user is a beginner with 3D and Blender. They can't debug meshes, so **you** run the pipeline,
 judge the result, and explain any failure in plain words with a concrete next step. Never ask them

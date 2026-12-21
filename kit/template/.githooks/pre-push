@@ -1,0 +1,10 @@
+#!/bin/sh
+# Reminds about unreleased changes. Never blocks the push.
+root=$(git rev-parse --show-toplevel)
+for py in python python3 py; do
+    if command -v "$py" >/dev/null 2>&1; then
+        "$py" "$root/tools/release.py" --summary >&2 || true
+        break
+    fi
+done
+exit 0

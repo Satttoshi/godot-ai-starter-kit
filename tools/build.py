@@ -5,15 +5,18 @@
     python tools/build.py release    build into <builds>/v<version> (release.py does this)
 
 <builds> is a folder named after the project in `builds` next to the project
-folder (D:/Godot/builds/incremental-game), or the folder in GODOT_BUILDS. The
-Godot binary is the newest console binary of the project's Godot version next
-to the project folder, or the one in GODOT.
+folder (<parent>/builds/<project folder name>), or the folder in GODOT_BUILDS.
+The Godot binary is the one in GODOT, else "godot" in ~/.claude/godot-kit/machine.json
+(written by the kit's setup), else the newest console binary of the project's
+Godot version next to the project folder (Windows) or Godot.app (macOS).
 
-The build uses the "Windows Desktop" preset in export_presets.cfg and needs the
-export templates of that Godot version. It is a release build: developer mode
+The build uses the preset of this computer's system in export_presets.cfg
+("Windows Desktop" on Windows, "macOS" on a Mac) and needs the export templates
+of that Godot version. It is a release build: developer mode
 is off, and it reads and writes the same save as a run from the editor.
 """
 
+import json
 import os
 import re
 import shutil
@@ -25,8 +28,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT / "project.godot"
-PRESET = "Windows Desktop"
 NAME = ROOT.name
+MAC = sys.platform == "darwin"
+PRESET = "macOS" if MAC else "Windows Desktop"
+SUFFIX = ".zip" if MAC else ".exe"  # a macOS export to .zip holds the .app
 
 
 class BuildError(Exception):
@@ -51,18 +56,27 @@ def godot_binary() -> Path:
         if not Path(override).is_file():
             raise BuildError(f"GODOT points to '{override}', which is not a file.")
         return Path(override)
+    machine = Path.home() / ".claude" / "godot-kit" / "machine.json"
+    if machine.is_file():
+        configured = json.loads(machine.read_text(encoding="utf-8")).get("godot")
+        if configured and Path(configured).is_file():
+            return Path(configured)
     # config/features=PackedStringArray("4.7", "Forward Plus")
     engine = re.search(r'"(\d+\.\d+)"', project_setting("config/features"))
     if not engine:
         raise BuildError("project.godot does not say which Godot version it needs.")
-    pattern = f"Godot_v{engine.group(1)}*_console.exe"
-    found = sorted(
-        ROOT.parent.glob(pattern),
-        key=lambda path: [int(n) for n in re.findall(r"\d+", path.name)],
-    )
+    if MAC:
+        pattern = "Godot*.app/Contents/MacOS/Godot"
+        found = sorted(Path("/Applications").glob(pattern)) + sorted(ROOT.parent.glob(pattern))
+    else:
+        pattern = f"Godot_v{engine.group(1)}*_console.exe"
+        found = sorted(
+            ROOT.parent.glob(pattern),
+            key=lambda path: [int(n) for n in re.findall(r"\d+", path.name)],
+        )
     if not found:
         raise BuildError(
-            f"No {pattern} in {ROOT.parent}. Set GODOT to the Godot console binary."
+            f"No {pattern} found. Set \"godot\" in ~/.claude/godot-kit/machine.json (or GODOT) to the Godot binary."
         )
     return found[-1]
 
@@ -90,7 +104,13 @@ class EditorConnection:
     """
 
     def __init__(self) -> None:
-        self.registry = Path(os.environ.get("APPDATA", "")) / "godot-mcp-toolkit"
+        if MAC:
+            base = Path.home() / "Library" / "Application Support"
+        elif sys.platform == "win32":
+            base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+        else:
+            base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+        self.registry = base / "godot-mcp-toolkit"  # where the toolkit keeps it (registry_paths.gd)
         self.files: dict[Path, bytes] = {}
 
     def __enter__(self) -> dict[str, str]:
@@ -113,10 +133,10 @@ class EditorConnection:
 
 
 def export(folder_name: str) -> Path:
-    """Export into <builds>/<folder_name> and return the path of the exe."""
+    """Export into <builds>/<folder_name> and return the path of the game file."""
     godot = godot_binary()
     folder = builds_dir() / folder_name
-    exe = folder / f"{NAME}.exe"
+    exe = folder / f"{NAME}{SUFFIX}"
     folder.mkdir(parents=True, exist_ok=True)
     if exe.exists():
         try:
@@ -151,8 +171,13 @@ def export(folder_name: str) -> Path:
 
 
 def run(exe: Path) -> None:
-    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-    subprocess.Popen([str(exe)], cwd=exe.parent, creationflags=flags, close_fds=True)
+    if MAC:
+        app = exe.with_suffix(".app")
+        subprocess.run(["ditto", "-x", "-k", str(exe), str(exe.parent)], check=True)
+        subprocess.Popen(["open", str(app if app.exists() else exe.parent)])
+    else:
+        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+        subprocess.Popen([str(exe)], cwd=exe.parent, creationflags=flags, close_fds=True)
     print("Started. It uses the real save, not the developer one.")
 
 

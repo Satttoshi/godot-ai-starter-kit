@@ -1,0 +1,15 @@
+{
+  "name": "godot-kit",
+  "description": "Build Godot 4 games with AI agents through the Godot editor: working rules, a setup tool, and skills for Meshy 3D models (props, rigged and animated characters), particle effects, lighting, placing objects and textures.",
+  "author": {
+    "name": "Satttoshi"
+  },
+  "homepage": "https://github.com/Satttoshi/godot-ai-starter-kit",
+  "repository": "https://github.com/Satttoshi/godot-ai-starter-kit",
+  "keywords": [
+    "godot",
+    "gamedev",
+    "meshy",
+    "mcp"
+  ]
+}

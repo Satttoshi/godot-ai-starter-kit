@@ -1,0 +1,22 @@
+{
+  "godot": "godot",
+  "looks_dir": "world/lighting",
+  "work_dir": ".dump/light-scene",
+  "game_scene": "res://main.tscn",
+  "film": {
+    "shot_px": [
+      960,
+      540
+    ],
+    "sheet_tile_px": [
+      640,
+      360
+    ],
+    "sheet_columns": 4,
+    "fov_deg": 75,
+    "settle_frames_look": 45,
+    "settle_frames_view": 6
+  },
+  "_views_about": "Empty until the game has a scene worth photographing. See 'Changing the viewpoints' in SKILL.md. Example: {\"name\": \"start\", \"why\": \"the first thing the player sees\", \"node\": \"Player\", \"look_at\": [10, 1, 0]}",
+  "views": []
+}

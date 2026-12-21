@@ -7,3 +7,7 @@
 
 # Python bytecode (skill scripts)
 __pycache__/
+
+# Godot AI kit
+.claude/settings.local.json
+.claude/game/*/config.local.json

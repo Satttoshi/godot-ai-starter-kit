@@ -1,0 +1,36 @@
+{
+  "description": "Godot AI kit: working rules at session start, and which files this session changed.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/lib/kit.py\" session-start || python3 \"${CLAUDE_PLUGIN_ROOT}/lib/kit.py\" session-start", "timeout": 30 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__godot-mcp-toolkit__.*|mcp__rider__.*",
+        "hooks": [
+          { "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/session_changes.py\" hook || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session_changes.py\" hook", "timeout": 30 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell|mcp__godot-mcp-toolkit__.*|mcp__rider__.*",
+        "hooks": [
+          { "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/session_changes.py\" hook || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session_changes.py\" hook", "timeout": 30 }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell|mcp__godot-mcp-toolkit__.*|mcp__rider__.*",
+        "hooks": [
+          { "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/session_changes.py\" hook || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session_changes.py\" hook", "timeout": 30 }
+        ]
+      }
+    ]
+  }
+}
