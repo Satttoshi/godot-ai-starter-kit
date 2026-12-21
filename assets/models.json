@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "wooden_crate",
+      "kind": "prop",
+      "prompt": "a sturdy wooden crate with metal corner brackets",
+      "status": "approved",
+      "path": "res://assets/props/wooden_crate/wooden_crate.glb",
+      "height_m": 0.5,
+      "triangles": 3582,
+      "collision": "convex",
+      "meshy": {
+        "image_task": "01a29901-7595-7141-8e24-df129c9eb5af",
+        "model_task": "01a29901-edce-7122-bd92-845ebde9c943",
+        "resize_task": "01a29902-7263-752a-8582-0ad7b27e9c8c",
+        "tri_budget": 4000
+      },
+      "attempts": 1,
+      "note": "kit sample: first prop through the Meshy-only flow"
+    }
+  ]
+}
