@@ -1,6 +1,6 @@
 ---
 name: make-texture
-description: Generate tileable surface textures for this Godot game from a plain-language description (grass, rock wall, stone blocks, wood planks, dirt, sand, snow, bricks, moss), through a local ComfyUI (Z-Image Turbo for the image and the seam repaint, Marigold V2 for the normal map and the shadow-free colour), landing a colour image and a normal map in res://assets/textures/ plus a manifest entry, then putting them on a material. Use whenever the user asks for a texture, a surface, a material, "make the ground / walls / blocks look like X", says a surface looks flat, boring, stretched, blurry or repetitive, or wants an existing texture changed, redone, approved or reviewed. Flat repeating surfaces only; for objects use the Meshy MCP (make-asset is deprecated).
+description: Generate tileable surface textures for this Godot game from a plain-language description (grass, rock wall, stone blocks, wood planks, dirt, sand, snow, bricks, moss), through a local ComfyUI (Z-Image Turbo for the image and the seam repaint, Marigold V2 for the normal map and the shadow-free colour), landing a colour image and a normal map in res://assets/textures/ plus a manifest entry, then putting them on a material. Use whenever the user asks for a texture, a surface, a material, "make the ground / walls / blocks look like X", says a surface looks flat, boring, stretched, blurry or repetitive, or wants an existing texture changed, redone, approved or reviewed. Flat repeating surfaces only; for objects use the meshy-asset skill (make-asset is deprecated).
 ---
 
 # make-texture: plain words → a surface in the game
@@ -175,7 +175,8 @@ running game is correct.
 - This skill changes textures, the manifest, materials in `world/materials/` and its own files. It does not
   change scenes or scripts.
 - Don't download models or install ComfyUI nodes without telling the user what and how big.
-- No paid services (user decision, 2026-11-29). ComfyUI's "Patina" material nodes are paid: don't use them.
+- No paid services for textures (user decision, 2026-11-29). ComfyUI's "Patina" material nodes are paid: don't use them.
+  The one paid service in this setup is Meshy, for 3D models only, through the `meshy-asset` skill.
 - Don't edit the pipeline script while a run is active.
 - Log new problems and workarounds in `.dump/make-texture/wip.md`.
 

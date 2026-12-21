@@ -16,7 +16,7 @@ When the game takes shape, replace this section with one paragraph on what the g
 | Path | What |
 |---|---|
 | `addons/godot_mcp_toolkit/` | Vendored MCP plugin that connects Claude Code to the editor. See "Godot MCP Toolkit". |
-| `.claude/skills/` | Project skills: `make-asset` (3D props, **deprecated**: use the Meshy MCP), `make-texture` (tileable surfaces), `make-vfx` (particle effects), `light-scene` (lighting looks), `place-object` (resting things on surfaces). |
+| `.claude/skills/` | Project skills: `meshy-asset` (3D props and rigged, animated characters via Meshy), `make-texture` (tileable surfaces), `make-vfx` (particle effects), `light-scene` (lighting looks), `place-object` (resting things on surfaces). `make-asset` is deprecated (kept for reference). |
 | `.claude/scripts/session_changes.py` | Status line and hooks that track which files this session has changed and not committed. |
 | `tools/` | `build.py` (export a release build) and `release.py` (version, changelog, tag). Hidden from Godot by `.gdignore`. |
 | `.githooks/` | `commit-msg` (Conventional Commits) and `pre-push` (reminder about unreleased changes). |
@@ -24,7 +24,7 @@ When the game takes shape, replace this section with one paragraph on what the g
 | `world/lighting/` | Lighting recipes (`.json`) of `light-scene` and the night sky shader. Built looks land here. |
 | `.dump/` | Local scratch area, git-ignored. See "Conventions". |
 
-Folders the skills create on first use: `assets/props/` (`make-asset`, deprecated; also a good home for Meshy models), `assets/textures/` and `world/materials/` (`make-texture`).
+Folders the skills create on first use: `assets/props/`, `assets/characters/` and the manifest `assets/models.json` (`meshy-asset`), `assets/textures/` and `world/materials/` (`make-texture`).
 
 ### Things that are easy to get wrong
 
@@ -33,6 +33,7 @@ Add an entry here whenever something about this game costs time to find out. Gen
 - **Script-class resources.** The MCP tools can't create inline sub-resources of script classes (a custom `Resource` with `class_name`). Save them as `.tres` files and reference those.
 - **Window size can't be tested in the editor.** The editor embeds the running game, and an embedded window ignores its own size and fullscreen changes. Turn off "Embed Game on Next Play" in the Game tab, or run the Godot binary with `--path .`.
 - **A playtest uses the player's real files.** Anything the game writes to `user://` (saves, settings) is shared between editor runs, MCP playtests and exported builds. Once the game saves progress, back the save up before a playtest through the MCP tools and put it back afterwards, and never wipe it unless the user asked for a fresh start. Write the exact file names here when the save system exists.
+- **Meshy costs money.** Every paid Meshy call goes through `meshy-asset`'s ledger (`.dump/meshy-asset/ledger.json`) with a request_id. After a crash, re-send an unfinished call with its old request_id (free) and never with a new one (pays again).
 - **Skills that start a second Godot** (`make-vfx`, `light-scene`) load the game's autoloads. Their film scripts remove an autoload named `SaveSystem` so the save is never written. If the save autoload gets another name, change `film_vfx.gd` and `film_look.gd`.
 - **Physics interpolation.** If it is turned on (Project Settings → Physics → Common), anything moved in `_process` needs `physics_interpolation_mode = Off`, and a teleport needs `reset_physics_interpolation()`.
 
@@ -93,13 +94,14 @@ The skills in `.claude/skills/` generate content from plain words; each `SKILL.m
 
 | Skill | Needs | Per-game settings to revisit |
 |---|---|---|
-| `make-asset` | **Deprecated, don't use.** Was: ComfyUI, Blender, Godot console binary | none |
+| `meshy-asset` | Meshy MCP connected (paid subscription), Blender, Godot console binary | `style.txt` (the art style of every model), `spending` in `config.json` (when to ask before spending credits) |
 | `make-texture` | ComfyUI running, its Python (numpy, Pillow) | `style.txt` (the art style of every surface) |
 | `make-vfx` | Godot console binary | `style.json` (palette and style rules), the stage light in `film_vfx.gd` and `build_showcase.gd` |
 | `light-scene` | Godot console binary | `config.json`: `game_scene` and `views` (empty until the game has a scene to photograph) |
 | `place-object` | Python only | none |
+| `make-asset` | **Deprecated, don't use.** Was: ComfyUI, Blender, Godot console binary | none |
 
-- **3D models come from Meshy.** The `mcp__meshy__*` tools (paid subscription) replace `make-asset`, which is deprecated and kept only for reference; don't use it unless the user asks for it by name. `make-texture` stays in use for tileable surfaces.
+- **3D models come from Meshy, through `meshy-asset`.** It wraps the `mcp__meshy__*` tools with the game's style, a credit budget and ledger, and the finishing that makes a model fit the game (size, origin, collision, animation libraries, a check in Godot). Don't call the Meshy create tools outside it. `make-asset` (local ComfyUI pipeline) is deprecated and kept only for reference; don't use it unless the user asks for it by name. `make-texture` stays in use for tileable surfaces.
 - Tool paths are in each skill's `config.json`; per-machine overrides go in a `config.local.json` next to it.
 - The style files still hold the look of the project this setup came from (chunky, hand-painted, matte, muted warm colours). Agree the new game's look with the user and change them **before** generating the first asset, because every later asset follows them.
 - Each skill logs its problems and workarounds in `.dump/` (`<skill>-skill/wip.md`, for `make-texture` in `.dump/make-texture/wip.md`). The logs were carried over; read them when a pipeline misbehaves.
@@ -134,3 +136,4 @@ This repository is the starting point for new games. In a copy of it:
 3. Create `.claude/settings.local.json` (it is not in git) with the status line and the three hooks, each calling `python "<project path>/.claude/scripts/session_changes.py"`, and `"enabledMcpjsonServers": ["godot-mcp-toolkit"]`. Copy it from this project and change the path.
 4. Open the project in Godot once so the MCP plugin starts, then restart Claude Code so it connects.
 5. Check the tool paths in the skills' `config.json` files, and go through "Per-game settings to revisit" above.
+6. Check that the Meshy MCP is connected (`mcp__meshy__get_balance`); it is set up per user in Claude Code, not in this repo.
