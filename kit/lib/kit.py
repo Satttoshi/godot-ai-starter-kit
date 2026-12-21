@@ -1,8 +1,8 @@
 """Set up a Godot project for the kit, check it, and feed each session its working rules.
 
-    python kit.py setup      [--project DIR] [--godot P] [--blender P] [--comfy-python P]
+    python kit.py setup      [--project DIR] [--godot P] [--comfy-python P]
     python kit.py status     [--project DIR]
-    python kit.py machine    [--godot P] [--blender P] [--comfy-python P] [--comfy-url U]
+    python kit.py machine    [--godot P] [--comfy-python P] [--comfy-url U]
     python kit.py session-start            (SessionStart hook; prints the rules for a Godot project)
 
 setup is safe to run again (it is also how a game gets the kit's newer files):
@@ -267,11 +267,6 @@ def find_tool(name: str) -> str | None:
         for d in (Path.cwd(), Path.cwd().parent):  # Windows: Godot zips are often unpacked next to the projects
             cands += sorted(d.glob("Godot_v*_console.exe"), key=lambda p: [int(n) for n in re.findall(r"\d+", p.name)])[::-1]
         on_path = shutil.which("godot") or shutil.which("godot4")
-    elif name == "blender":
-        cands = [Path("/Applications/Blender.app/Contents/MacOS/Blender")] if MAC else []
-        if WIN:
-            cands += sorted(Path("C:/Program Files/Blender Foundation").glob("Blender*/blender.exe"))[::-1]
-        on_path = shutil.which("blender")
     else:
         return None
     if on_path:
@@ -285,11 +280,11 @@ def find_tool(name: str) -> str | None:
 def ensure_machine(args, report: list[str]) -> dict:
     m = gamekit.machine()
     before = dict(m)
-    for key, val in (("godot", args.godot), ("blender", args.blender), ("comfy_python", args.comfy_python),
+    for key, val in (("godot", args.godot), ("comfy_python", args.comfy_python),
                      ("comfy_url", getattr(args, "comfy_url", None))):
         if val:
             m[key] = val
-    for key in ("godot", "blender"):
+    for key in ("godot",):
         if not m.get(key) or not Path(m[key]).exists():
             found = find_tool(key)
             if found:
@@ -297,7 +292,7 @@ def ensure_machine(args, report: list[str]) -> dict:
     if m != before:
         write_json(gamekit.MACHINE_FILE, m)
         report.append(f"updated  {gamekit.MACHINE_FILE}")
-    for key, why in (("godot", "every skill"), ("blender", "meshy-asset props")):
+    for key, why in (("godot", "every skill"),):
         if not m.get(key) or not Path(m[key]).exists():
             report.append(f"MISSING  {key} on this computer (needed by {why}): kit.py machine --{key} <path>")
     return m
@@ -389,7 +384,7 @@ def status_lines(project: Path) -> list[str]:
     if not (project / ADDON).exists():
         out.append(f"The Godot MCP Toolkit ({ADDON}) is missing: run kit setup.")
     m = gamekit.machine()
-    for key in ("godot", "blender"):
+    for key in ("godot",):
         if not m.get(key) or not Path(m[key]).exists():
             out.append(f"'{key}' is not set for this computer in {gamekit.MACHINE_FILE}: run kit.py machine.")
     return out
@@ -435,7 +430,7 @@ def main():
         s = sub.add_parser(name)
         if name == "setup":
             s.add_argument("--project")
-        s.add_argument("--godot"); s.add_argument("--blender"); s.add_argument("--comfy-python")
+        s.add_argument("--godot"); s.add_argument("--comfy-python")
         s.add_argument("--comfy-url")
     st = sub.add_parser("status"); st.add_argument("--project")
     sub.add_parser("session-start")

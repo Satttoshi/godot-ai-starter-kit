@@ -8,7 +8,7 @@ The skills live in the plugin, not in the game, so they find the game from the o
 Settings are layered, later wins (dicts merge key by key):
   1. <plugin>/skills/<skill>/config.json            defaults, shipped with the plugin
   2. ~/.claude/godot-kit/machine.json                this computer: tool paths for every skill and game
-                                                     ("godot", "blender", "comfy_url", "comfy_python", ...),
+                                                     ("godot", "comfy_url", "comfy_python", ...),
                                                      plus optional per-skill sections {"<skill>": {...}}
   3. <game>/.claude/game/<skill>/config.json         this game (committed)
   4. <game>/.claude/game/<skill>/config.local.json   this game on this computer (git-ignored)

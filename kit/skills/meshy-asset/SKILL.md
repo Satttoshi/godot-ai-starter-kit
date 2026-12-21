@@ -5,9 +5,10 @@ description: Make 3D models for this Godot game with Meshy (the mcp__meshy__* to
 
 # meshy-asset: plain words → game-ready model in Godot
 
-Meshy makes the model; **this skill makes it fit the game**: one art style for every model, a credit budget, a
-record of every paid call, and a finishing step that gives each model its real size, its origin on the floor,
-collision, and a check in Godot. The user is no 3D artist: **you** run it, judge the result and explain any
+Meshy makes the model **the way Meshy intends**: at the game's triangle budget, sized by Meshy (`resize_model`),
+rigged and animated by Meshy. **This skill makes it fit the game**: one art style for every model, a credit budget, a
+record of every paid call, collision, animation libraries, and a check in Godot. No 3D program is involved; the
+finishing scripts never change Meshy's mesh or textures. The user is no 3D artist: **you** run it, judge the result and explain any
 failure in plain words with a next step. Never ask them to fix a mesh by hand.
 
 Meshy's own MCP instructions (model choice, polling, prices) still apply; this file adds the game's rules on top
@@ -18,21 +19,21 @@ and, where they differ, wins (it was written for this project with the user).
 | Path | What |
 |---|---|
 | `.claude/game/meshy-asset/style.txt` (the kit's default: `${CLAUDE_SKILL_DIR}/style.txt`) | The art style wrapped around every reference picture (`[prop]`, `[character]`). **Per game**: agree it with the user before the first model; it changes every later model. |
-| `.claude/game/meshy-asset/config.json` | This game's changes to the defaults in `${CLAUDE_SKILL_DIR}/config.json` (spending limits, Meshy models, budgets), merged key by key. Tool paths (`godot`, `blender`) are per computer, in `~/.claude/godot-kit/machine.json`. |
+| `.claude/game/meshy-asset/config.json` | This game's changes to the defaults in `${CLAUDE_SKILL_DIR}/config.json` (spending limits, Meshy models, budgets), merged key by key. The Godot path is per computer, in `~/.claude/godot-kit/machine.json`. |
 | `${CLAUDE_SKILL_DIR}/scripts/` | `prompt.py`, `ledger.py`, `fetch.py`, `finish_prop.py`, `finish_character.py`, `godot_check.py`, `manifest.py`. Run with `python` (`python3` on macOS) from the game folder. |
 | `assets/models.json` | Manifest of every Meshy model: kind, status, path, size, triangles, clips, and the Meshy task ids (so a model can be re-downloaded, remeshed or re-rigged without paying again). Edit only through the scripts. |
 | `assets/props/<id>/<id>.glb` | A finished prop. |
 | `assets/characters/<id>/<id>.glb`, `anims/<clip>.glb` | A rigged character and its clips. |
-| `.dump/meshy-asset/<id>/` | Downloads, `final.glb`, `thumbs/preview.png`, `report.json`, `blender.log`. |
+| `.dump/meshy-asset/<id>/` | Downloads (`image.png`, `model.glb`, `thumb.png`, rigs and clips). |
 | `.dump/meshy-asset/ledger.json` | Every paid Meshy call: credits, request_id, task_id, status. |
 | `.dump/meshy-asset-skill/wip.md` | Issue log. **Append any problem, workaround or user feedback you hit.** |
 
-Needs: the Meshy MCP connected, Blender (props), Godot. Works on Windows and macOS; tool paths in `~/.claude/godot-kit/machine.json` (`kit.py setup` finds them).
+Needs: the Meshy MCP connected, Godot, Python. Works on Windows and macOS; the Godot path is in `~/.claude/godot-kit/machine.json` (`kit.py setup` finds it).
 
 ## Money: credits, downloads and the ledger
 
 - **Say before you spend**, in one line: the step, the models and the credits ("oil_barrel: picture 6 + model
-  20 credits"). Prices come from `mcp__meshy__get_balance` (check it once per session; it also shows the balance).
+  20 + size 1 credits"). Prices come from `mcp__meshy__get_balance` (check it once per session; it also shows the balance).
 - **Ask before you spend** only when `python "${CLAUDE_SKILL_DIR}/scripts/ledger.py" check --id <id> --credits <n>` answers `ASK`: more than
   `spending.ask_above_credits_per_asset` on one model, or more than `ask_above_credits_per_session` within 12 hours.
   Below that, a model the user asked for goes ahead without a question. Also ask before anything the user didn't
@@ -68,7 +69,7 @@ Needs: the Meshy MCP connected, Blender (props), Godot. Works on Windows and mac
 - **height** (metres, real world): mug 0.12, potted plant 0.35, stool 0.45, desk 0.75, chair 0.9, barrel 0.9,
   door 2.0, adult 1.75, child 1.2, dog 0.6. Ask only if the size is truly unclear (a "toy" vs a "statue").
 - **triangle budget** (`config.json` → `defaults.tri_budget`): clutter 1500, props 4000, large props 6000,
-  characters 8000. Pass it as Meshy's `target_polycount`, so the model is made at that size instead of trimmed.
+  characters 8000. Pass it as Meshy's `target_polycount`, so the model is made at that size.
 - **collision** (props): `trimesh` (default, the exact shape: you can stand on a couch seat), `convex` (one simple
   hull, for small clutter and anything that becomes a physics object), `none` (walk-through: grass, cables).
 - **Hero assets** (a centrepiece seen up close, a cutscene prop): geometry `latest` with texture `meshy-7` (PBR)
@@ -91,11 +92,18 @@ python "${CLAUDE_SKILL_DIR}/scripts/prompt.py" --kind prop --subject "a dented m
 3. **Model.** `ledger.py check` / `start --step model`, then `mcp__meshy__image_to_3d` with `image_url` = the
    picture's URL (the Meshy URL, not the local file), `ai_model meshy-smart-topology-latest`, `topology triangle`,
    `target_polycount` = budget, `texture_model meshy-n1`. Poll with `get_task`, `ledger.py done`.
-4. **Download:** `mcp__meshy__download_model` (format `glb`), then `python "${CLAUDE_SKILL_DIR}/scripts/fetch.py" --id <id> --url <url> --name model.glb`.
-5. **Finish:** `python "${CLAUDE_SKILL_DIR}/scripts/finish_prop.py" --id <id> --model <FETCHED path> --height 0.9 --tris 4000 --collision trimesh
-   --image-task <id> --model-task <id> --prompt "<subject>"`. It prints `RESULT {...}` or a `FAILED:` / `TRY:` block.
-   To change height, budget or collision later, run it again on the same download: no credits.
-6. **Judge** (below), then `python "${CLAUDE_SKILL_DIR}/scripts/manifest.py" set-status --id <id> --status approved` (or `rejected --note "why"`).
+4. **Size** (1 credit): `mcp__meshy__resize_model` on the model task with `resize_height` = the height and
+   `origin_at bottom` (ledger step `resize`). This gives the real size with the origin on the floor, Meshy's way.
+5. **Download:** `mcp__meshy__download_model` of the **resize** task (format `glb`), then
+   `python "${CLAUDE_SKILL_DIR}/scripts/fetch.py" --id <id> --url <url> --name model.glb`, and the model task's
+   `thumbnail_url` from `get_task` with `--name thumb.png`.
+6. **Finish:** `python "${CLAUDE_SKILL_DIR}/scripts/finish_prop.py" --id <id> --model <FETCHED model.glb> --height 0.9
+   --tris 4000 --collision trimesh --thumb <FETCHED thumb.png> --image-task <id> --model-task <id> --resize-task <id>
+   --prompt "<subject>"`. It checks size, origin and triangles, labels the mesh for Godot's collision, checks the
+   file in Godot and prints `RESULT {...}`, or a `FAILED:` / `TRY:` block that says what to do in Meshy (a model over
+   budget → `remesh_model`, a wrong size → `resize_model`). A small size or origin miss it corrects itself and says
+   so in `warnings`. To change collision later, run it again on the same download: no credits.
+7. **Judge** (below), then `python "${CLAUDE_SKILL_DIR}/scripts/manifest.py" set-status --id <id> --status approved` (or `rejected --note "why"`).
 
 ## A character, step by step
 
@@ -132,23 +140,23 @@ python "${CLAUDE_SKILL_DIR}/scripts/prompt.py" --kind prop --subject "a dented m
 
 ## Judging the result
 
-Look at it **in Godot**, not only in the preview: keep a showcase scene for this (`res://showcase/models.tscn`: a
+Look at it **in Godot**, not only in the thumbnail: keep a showcase scene for this (`res://showcase/models.tscn`: a
 floor, a light, the models side by side and a 1.8 m reference box; not part of the game; build it through the
-editor the first time). Use `game_start` + `runtime_screenshot` and show the user. For props also Read
-`.dump/meshy-asset/<id>/thumbs/preview.png` (front 3/4, back 3/4, side, top) and the `warnings` in RESULT.
+editor the first time). Use `game_start` + `runtime_screenshot` and show the user, from the front and the back.
+Also Read Meshy's thumbnail (`.dump/meshy-asset/<id>/thumb.png`) and the `warnings` in RESULT.
 
 Pass only if **all** hold:
 - Clearly the requested thing, key parts present; matches the reference picture from the front.
 - Stands upright on the floor at the right size next to the reference box and the other models.
-- No blobs, holes, melted parts, floating fragments, or a floor slab fused on (`parts` in `report.json`).
+- No blobs, holes, melted parts, floating fragments, or a floor slab fused on.
 - Back side is clean: no front features copied onto it, no smeared patches.
 - **Fits the style** of the other models (`style.txt`).
 - Characters: limbs bend in the right places when a clip plays, no stretched or torn skin at shoulders and hips,
   hands and feet don't sink into the body, feet touch the floor in idle, loops have no visible jump.
 
 Fail → `manifest.py set-status --status rejected --note "<why>"` and fix the cheapest way:
-- wrong size, origin, budget or collision → re-run the finish script (free);
-- right shape, too many triangles → `remesh_model` (5 credits), download, finish again;
+- wrong collision → re-run the finish script (free); wrong size → `resize_model` (1 credit), download, finish again;
+- right shape, too many triangles → `remesh_model` (5 credits), then `resize_model`, download, finish again;
 - right shape, wrong colours or style → `texture_model` (retexture, ~10 credits) with a new reference picture;
 - wrong shape → a new reference picture (simpler, more concrete) and a new attempt;
 - character won't rig or tears when moving → a new picture with arms further from the body and fewer loose parts.

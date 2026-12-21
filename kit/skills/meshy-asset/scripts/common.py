@@ -1,7 +1,7 @@
 """Shared helpers for the meshy-asset scripts: config, paths, plain-language errors, Godot. Standard library only.
 
 The Meshy generations themselves run through the Meshy MCP tools (called by Claude, not by these scripts).
-These scripts handle everything around them: prompts, the credit ledger, downloads, finishing in Blender,
+These scripts handle everything around them: prompts, the credit ledger, downloads, labelling the GLB,
 checking in Godot, and the asset manifest.
 """
 from __future__ import annotations

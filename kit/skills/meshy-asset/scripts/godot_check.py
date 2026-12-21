@@ -60,7 +60,7 @@ def check_prop(cfg, path: Path, height=None, tris=None, collision=None) -> dict:
         problems.append(f"{info['triangles']} triangles, over the budget of {tris}")
     if collision and not info["read_only"]:
         want = SHAPES[collision]
-        if info["collision_shapes"] != ([want] if want else []):
+        if info["collision_shapes"] != ([want] * info["meshes"] if want else []):  # one body per mesh
             problems.append(f"expected {want or 'no'} collision but Godot built {info['collision_shapes'] or 'none'}")
     if problems:
         raise PipelineError("Godot loaded the prop but it's wrong: " + "; ".join(problems) + ".",

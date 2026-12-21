@@ -64,7 +64,7 @@ They make content from plain words; each `SKILL.md` says when to use it and how 
 
 | Skill | Needs on this computer | Per-game settings (in `.claude/game/<skill>/`) |
 |---|---|---|
-| `meshy-asset` | Meshy MCP (paid subscription), Blender, Godot | `style.txt` (art style of every model), `config.json` → `spending` |
+| `meshy-asset` | Meshy MCP (paid subscription), Godot | `style.txt` (art style of every model), `config.json` → `spending` |
 | `make-vfx` | Godot | `style.json` (palette and style rules) |
 | `light-scene` | Godot | `config.json`: `game_scene`, `views` |
 | `place-object` | Python only | none |
@@ -73,7 +73,7 @@ They make content from plain words; each `SKILL.md` says when to use it and how 
 Also: `setup` (put the kit into a game, update it, set up a computer) and `release` (builds, versions, changelog).
 
 - **Settings are layered.** The kit's defaults, then `~/.claude/godot-kit/machine.json` (tool paths of this computer:
-  `godot`, `blender`, `comfy_python` ...), then `.claude/game/<skill>/config.json` (this game, committed), then
+  `godot`, `comfy_python` ...), then `.claude/game/<skill>/config.json` (this game, committed), then
   `config.local.json` next to it (this game on this computer, git-ignored). Change a game's settings in
   `.claude/game/`, never in the plugin folder (it is replaced on every update).
 - **Agree the art style with the user before the first asset.** The style files start with the kit's placeholder look

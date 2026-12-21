@@ -1,5 +1,4 @@
 {
-  "blender": "blender",
   "godot": "godot",
   "work_dir": ".dump/meshy-asset",
   "props_dir": "assets/props",
@@ -27,7 +26,6 @@
   },
   "defaults": {
     "prop_height_m": 0.5,
-    "texture_size": 1024,
     "collision": "trimesh",
     "tri_budget": {
       "clutter": 1500,
@@ -36,5 +34,5 @@
       "character": 8000
     }
   },
-  "_about": "Defaults of the kit. A game changes them in .claude/game/meshy-asset/config.json; tool paths go in ~/.claude/godot-kit/machine.json."
+  "_about": "Defaults of the kit. A game changes them in .claude/game/meshy-asset/config.json; the Godot path goes in ~/.claude/godot-kit/machine.json."
 }

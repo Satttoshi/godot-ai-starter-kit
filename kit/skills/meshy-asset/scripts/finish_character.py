@@ -19,9 +19,9 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
-import struct
 from pathlib import Path
 
+import glb
 import manifest as mf
 from common import PROJECT_DIR, PipelineError, check_id, editor_open, load_config, log, project_path, run_main
 from godot_check import check_character, measure
@@ -29,21 +29,6 @@ from godot_check import check_character, measure
 ANIM_NAME_OK = set("abcdefghijklmnopqrstuvwxyz0123456789_")
 
 
-def read_glb(p: Path) -> tuple[dict, bytes]:
-    data = p.read_bytes()
-    if data[:4] != b"glTF" or data[16:20] != b"JSON":
-        raise PipelineError(f"{p.name} is not a binary glTF (.glb) file.", "Download the clip again with format glb.")
-    n = struct.unpack("<I", data[12:16])[0]
-    return json.loads(data[20:20 + n]), data[20 + n:]
-
-
-def write_glb(p: Path, gltf: dict, rest: bytes):
-    js = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
-    js += b" " * (-len(js) % 4)
-    out = b"glTF" + struct.pack("<II", 2, 12 + 8 + len(js) + len(rest)) + struct.pack("<I", len(js)) + b"JSON" + js + rest
-    tmp = p.with_suffix(".glb.tmp")
-    tmp.write_bytes(out)
-    tmp.replace(p)
 
 
 def import_settings(names: list[str], loop: bool) -> str:
@@ -53,7 +38,7 @@ def import_settings(names: list[str], loop: bool) -> str:
 
 
 def add_clip(src: Path, dest: Path, name: str, loop: bool) -> list[str]:
-    gltf, rest = read_glb(src)
+    gltf, rest = glb.read(src)
     anims = gltf.get("animations") or []
     if not anims:
         raise PipelineError(f"The clip for '{name}' contains no animation.", "Download it again from the animate task.")
@@ -64,7 +49,7 @@ def add_clip(src: Path, dest: Path, name: str, loop: bool) -> list[str]:
     imp = dest.with_name(dest.name + ".import")
     if not imp.exists():  # first time: tell Godot to import it as an AnimationLibrary, before the file appears
         imp.write_text(import_settings(names, loop), encoding="utf-8", newline="\n")
-    write_glb(dest, gltf, rest)
+    glb.write(dest, gltf, rest)
     return names
 
 
