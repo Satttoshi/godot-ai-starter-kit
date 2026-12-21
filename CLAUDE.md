@@ -16,7 +16,7 @@ When the game takes shape, replace this section with one paragraph on what the g
 | Path | What |
 |---|---|
 | `addons/godot_mcp_toolkit/` | Vendored MCP plugin that connects Claude Code to the editor. See "Godot MCP Toolkit". |
-| `.claude/skills/` | Project skills: `make-asset` (3D props), `make-texture` (tileable surfaces), `make-vfx` (particle effects), `light-scene` (lighting looks), `place-object` (resting things on surfaces). |
+| `.claude/skills/` | Project skills: `make-asset` (3D props, **deprecated**: use the Meshy MCP), `make-texture` (tileable surfaces), `make-vfx` (particle effects), `light-scene` (lighting looks), `place-object` (resting things on surfaces). |
 | `.claude/scripts/session_changes.py` | Status line and hooks that track which files this session has changed and not committed. |
 | `tools/` | `build.py` (export a release build) and `release.py` (version, changelog, tag). Hidden from Godot by `.gdignore`. |
 | `.githooks/` | `commit-msg` (Conventional Commits) and `pre-push` (reminder about unreleased changes). |
@@ -24,7 +24,7 @@ When the game takes shape, replace this section with one paragraph on what the g
 | `world/lighting/` | Lighting recipes (`.json`) of `light-scene` and the night sky shader. Built looks land here. |
 | `.dump/` | Local scratch area, git-ignored. See "Conventions". |
 
-Folders the skills create on first use: `assets/props/` (`make-asset`), `assets/textures/` and `world/materials/` (`make-texture`).
+Folders the skills create on first use: `assets/props/` (`make-asset`, deprecated; also a good home for Meshy models), `assets/textures/` and `world/materials/` (`make-texture`).
 
 ### Things that are easy to get wrong
 
@@ -93,12 +93,13 @@ The skills in `.claude/skills/` generate content from plain words; each `SKILL.m
 
 | Skill | Needs | Per-game settings to revisit |
 |---|---|---|
-| `make-asset` | ComfyUI running (Comfy Desktop, `127.0.0.1:8188`), Blender, Godot console binary | `style.txt` (the art style of every prop) |
+| `make-asset` | **Deprecated, don't use.** Was: ComfyUI, Blender, Godot console binary | none |
 | `make-texture` | ComfyUI running, its Python (numpy, Pillow) | `style.txt` (the art style of every surface) |
 | `make-vfx` | Godot console binary | `style.json` (palette and style rules), the stage light in `film_vfx.gd` and `build_showcase.gd` |
 | `light-scene` | Godot console binary | `config.json`: `game_scene` and `views` (empty until the game has a scene to photograph) |
 | `place-object` | Python only | none |
 
+- **3D models come from Meshy.** The `mcp__meshy__*` tools (paid subscription) replace `make-asset`, which is deprecated and kept only for reference; don't use it unless the user asks for it by name. `make-texture` stays in use for tileable surfaces.
 - Tool paths are in each skill's `config.json`; per-machine overrides go in a `config.local.json` next to it.
 - The style files still hold the look of the project this setup came from (chunky, hand-painted, matte, muted warm colours). Agree the new game's look with the user and change them **before** generating the first asset, because every later asset follows them.
 - Each skill logs its problems and workarounds in `.dump/` (`<skill>-skill/wip.md`, for `make-texture` in `.dump/make-texture/wip.md`). The logs were carried over; read them when a pipeline misbehaves.
